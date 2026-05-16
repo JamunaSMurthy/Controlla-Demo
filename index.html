@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controlla Demo | Geometry-Aware Multimodal Controllability</title>
+  <meta name="description" content="Controlla project demo page for geometry-aware, identity-preserving multimodal controllable generation." />
+  <style>
+    :root {
+      --bg: #fbfbfd;
+      --card: #ffffff;
+      --text: #101014;
+      --muted: #62636b;
+      --line: #e7e7ef;
+      --soft: #f2f2f7;
+      --dark: #15151d;
+      --accent: #7157ff;
+      --accent2: #ff7b54;
+      --green: #19a974;
+      --shadow: 0 22px 55px rgba(17, 17, 26, 0.08);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(113,87,255,.16), transparent 34%),
+        radial-gradient(circle at 88% 10%, rgba(255,123,84,.12), transparent 30%),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(251, 251, 253, .78);
+      border-bottom: 1px solid rgba(231,231,239,.78);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 850;
+      letter-spacing: -.04em;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 30px rgba(113,87,255,.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #383842;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 19px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn.primary { background: var(--dark); color: white; border-color: var(--dark); }
+    .btn.accent { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: 0; }
+    .btn.full { width: 100%; }
+
+    .hero {
+      padding: 76px 0 42px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      color: #3e3e49;
+      font-size: 13px;
+      font-weight: 850;
+      box-shadow: 0 10px 24px rgba(17,17,26,.04);
+    }
+
+    h1 {
+      margin: 20px auto 18px;
+      max-width: 1000px;
+      font-size: clamp(42px, 8vw, 94px);
+      line-height: .94;
+      letter-spacing: -.078em;
+    }
+
+    .hero p {
+      max-width: 840px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .demo-shell {
+      margin: 38px auto 0;
+      max-width: 1060px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid var(--line);
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .demo-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #4a4a55;
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .tab.active { background: var(--dark); color: white; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 0;
+    }
+
+    .panel { padding: 24px; }
+    .panel.left { border-right: 1px solid var(--line); }
+
+    label {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 850;
+      color: #373741;
+    }
+
+    textarea, select, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfbfe;
+      padding: 14px 15px;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
+    .field { margin-bottom: 16px; }
+
+    .upload-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .upload-box {
+      min-height: 112px;
+      border: 1px dashed #cfcfe0;
+      border-radius: 20px;
+      background: #fafafe;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 18px;
+      padding: 13px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .output {
+      min-height: 470px;
+      border-radius: 28px;
+      background:
+        linear-gradient(to top, rgba(0,0,0,.56), rgba(0,0,0,.08) 56%),
+        linear-gradient(135deg, rgba(113,87,255,.72), rgba(255,123,84,.64)),
+        url('assets/demo-output.jpg') center/cover;
+      color: white;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .output h3 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -.05em;
+    }
+    .output p { margin: 0; color: rgba(255,255,255,.82); line-height: 1.5; }
+
+    .checkpoint-note {
+      margin-top: 14px;
+      padding: 14px 15px;
+      border-radius: 18px;
+      background: rgba(113,87,255,.08);
+      color: #555260;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    section { padding: 58px 0; }
+    .section-title { max-width: 800px; margin: 0 auto 32px; text-align: center; }
+    .section-title h2 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+    .section-title p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.55; }
+
+    .gallery {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .gallery::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 100% 34px;
+      opacity: .35;
+    }
+
+    .gallery::after {
+      content: '';
+      position: absolute;
+      left: -120%;
+      top: 28%;
+      width: 120%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.5) 40%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.5) 60%, transparent 100%);
+      opacity: .3;
+      pointer-events: none;
+      animation: gallery-scan 3.6s linear infinite;
+    }
+
+    .tile {
+      min-height: 280px;
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 26px 60px rgba(17,17,26,.12);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .live-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(113,87,255,.08);
+      color: #3f3d56;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      animation: pulse-label 2.2s ease-in-out infinite;
+    }
+
+    .live-label::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff7b54, #19a974);
+      box-shadow: 0 0 0 rgba(255,123,84,.5);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    .gallery-live-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(23, 15, 56, .06);
+      border: 1px solid rgba(113,87,255,.12);
+    }
+
+    .live-stat {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,.94);
+      color: #2a2931;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .live-stat::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(113,87,255,.12), transparent 24%);
+      opacity: .24;
+      pointer-events: none;
+    }
+
+    .live-stat.counter::after {
+      content: 'Frame 1/6';
+      position: static;
+      opacity: 1;
+      animation: cycle-frames 9s steps(1,end) infinite;
+    }
+
+    .live-stat.time::after {
+      content: 'Updated 0.8s ago';
+      position: static;
+      opacity: 1;
+      animation: cycle-times 9s steps(1,end) infinite;
+    }
+
+    .live-stat.detail {
+      color: #605f6f;
+      font-weight: 700;
+    }
+
+    .live-stat.counter,
+    .live-stat.time {
+      color: #15151d;
+    }
+
+    @keyframes cycle-frames {
+      0%, 16% { content: 'Frame 1/6'; }
+      17%, 33% { content: 'Frame 2/6'; }
+      34%, 50% { content: 'Frame 3/6'; }
+      51%, 67% { content: 'Frame 4/6'; }
+      68%, 84% { content: 'Frame 5/6'; }
+      85%, 100% { content: 'Frame 6/6'; }
+    }
+
+    @keyframes cycle-times {
+      0%, 16% { content: 'Updated 0.8s ago'; }
+      17%, 33% { content: 'Updated 1.2s ago'; }
+      34%, 50% { content: 'Updated 0.4s ago'; }
+      51%, 67% { content: 'Updated 0.7s ago'; }
+      68%, 84% { content: 'Updated 1.0s ago'; }
+      85%, 100% { content: 'Updated 0.2s ago'; }
+    }
+
+    @keyframes gallery-scan {
+      0% { transform: translateX(-120%); opacity: .08; }
+      45% { opacity: .24; }
+      50% { transform: translateX(8%); opacity: .34; }
+      100% { transform: translateX(120%); opacity: .08; }
+    }
+
+    @keyframes pulse-label {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.02); opacity: .88; }
+    }
+
+    .tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(113,87,255,.18), transparent 28%),
+                  radial-gradient(circle at bottom right, rgba(255,123,84,.14), transparent 24%);
+      pointer-events: none;
+      opacity: .92;
+      transition: opacity .35s ease;
+      animation: drift 18s linear infinite;
+    }
+
+    .tile:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 36px 80px rgba(17,17,26,.2);
+    }
+
+    .tile:hover::before {
+      opacity: 1;
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s ease, filter .45s ease;
+    }
+
+    .tile:hover img {
+      transform: scale(1.05);
+      filter: saturate(1.08) contrast(1.05);
+    }
+
+    .tile::after {
+      content: '';
+      position: absolute;
+      left: -120%;
+      top: 0;
+      width: 120%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,.05) 52%, transparent 100%);
+      opacity: .16;
+      pointer-events: none;
+      animation: live-scan 4.2s ease-in-out infinite;
+    }
+
+    .tile:hover::after {
+      opacity: .28;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(8px, -6px); }
+    }
+
+    @keyframes live-scan {
+      0% { transform: translateX(-120%); opacity: .06; }
+      45% { opacity: .18; }
+      50% { transform: translateX(8%); opacity: .22; }
+      100% { transform: translateX(120%); opacity: .06; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,123,84,0); }
+      50% { transform: scale(1.16); box-shadow: 0 0 22px rgba(255,123,84,.16); }
+    }
+
+    .tile span {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      color: white;
+      background: rgba(0,0,0,.42);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      font-weight: 850;
+      z-index: 2;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 12px 34px rgba(17,17,26,.045);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(113,87,255,.12), rgba(255,123,84,.12));
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+
+    .feature h3 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.04em; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.58; }
+
+    .dark-block {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 30px;
+      align-items: center;
+      background: var(--dark);
+      color: white;
+      border-radius: 38px;
+      padding: 38px;
+      overflow: hidden;
+    }
+
+    .dark-block h2 {
+      margin: 0 0 16px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: -.065em;
+    }
+
+    .dark-block p { color: rgba(255,255,255,.72); line-height: 1.62; font-size: 17px; }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .metric {
+      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(255,255,255,.06);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .metric strong { display: block; font-size: 34px; letter-spacing: -.055em; }
+    .metric span { color: rgba(255,255,255,.66); font-size: 13px; }
+
+    .faq { max-width: 900px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 26px rgba(17,17,26,.04);
+    }
+    summary { cursor: pointer; font-size: 17px; font-weight: 850; }
+    details p { margin-bottom: 0; color: var(--muted); line-height: 1.6; }
+
+    footer {
+      padding: 38px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .demo-grid, .dark-block { grid-template-columns: 1fr; }
+      .panel.left { border-right: 0; border-bottom: 1px solid var(--line); }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .upload-row, .control-grid, .metric-grid, .gallery { grid-template-columns: 1fr; }
+      .demo-shell { border-radius: 26px; }
+      .dark-block { padding: 24px; border-radius: 28px; }
+      .output { min-height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="logo"></span>Controlla</a>
+      <nav class="nav-links">
+        <a href="#demo">Demo</a>
+        <a href="#gallery">Results</a>
+        <a href="#method">Method</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn primary" href="https://github.com/JamunaSMurthy/controlla-project-page" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Research demo · checkpoints coming soon</div>
+        <h1>Controlla: identity-preserving multimodal control.</h1>
+        <p>
+          A project page and demo interface for Controlla, a geometry-aware controllable generation framework for smooth affective editing, reference-guided identity preservation, and multimodal control.
+        </p>
+        <div class="hero-actions">
+          <a class="btn accent" href="#demo">Open demo</a>
+          <a class="btn" href="#gallery">View results</a>
+          <a class="btn" href="#paper">Paper / arXiv</a>
+        </div>
+
+        <div class="demo-shell" id="demo">
+          <div class="demo-topbar">
+            <div class="tabs">
+              <span class="tab active">Text + Reference</span>
+              <span class="tab">Emotion Control</span>
+              <span class="tab">Audio Control</span>
+              <span class="tab">Trajectory</span>
+            </div>
+            <div class="status"><span class="dot"></span>Demo UI ready</div>
+          </div>
+
+          <div class="demo-grid">
+            <div class="panel left">
+              <div class="field">
+                <label for="checkpoint">Checkpoint</label>
+                <select id="checkpoint">
+                  <option>Controlla checkpoint v1 — coming soon</option>
+                  <option>Identity-preserving affective control checkpoint</option>
+                  <option>Multimodal emotion trajectory checkpoint</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="prompt">Prompt</label>
+                <textarea id="prompt">A reference-guided portrait of the same person transitioning from neutral to joyful expression while preserving identity, facial structure, and natural lighting.</textarea>
+              </div>
+
+              <div class="upload-row field">
+                <div class="upload-box">Drop reference image here<br/>or replace with your image path</div>
+                <div class="upload-box">Optional audio / emotion cue<br/>for multimodal control</div>
+              </div>
+
+              <div class="control-grid field">
+                <div class="mini-card">Emotion target<strong>Joy</strong></div>
+                <div class="mini-card">Identity strength<strong>0.85</strong></div>
+                <div class="mini-card">Steps<strong>30</strong></div>
+                <div class="mini-card">Guidance scale<strong>7.5</strong></div>
+                <div class="mini-card">Seed<strong>42</strong></div>
+                <div class="mini-card">Output size<strong>1024 × 1024</strong></div>
+              </div>
+
+              <button class="btn accent full">Generate with Controlla</button>
+              <div class="checkpoint-note">
+                Replace this static button with your inference endpoint later, for example a Hugging Face Space, Gradio app, Flask/FastAPI backend, or hosted checkpoint API.
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="output">
+                <div class="output-header"><span class="live-label">Live preview</span></div>
+                <h3>Generated output preview</h3>
+                <p>Add your Controlla generations in <strong>assets/demo-output.jpg</strong>, or connect this panel to live checkpoint inference.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-title">
+          <h2>Qualitative generations</h2>
+          <p>Showcase identity-preserving emotional edits, reference-guided generations, and smooth control trajectories from your Controlla checkpoints.</p>
+          <div class="gallery-header"><span class="live-label">Live sample stream</span></div>
+          <div class="gallery-live-panel">
+            <div class="live-stat counter"></div>
+            <div class="live-stat detail">Resolution 1024×1024</div>
+            <div class="live-stat time"></div>
+          </div>
+        </div>
+        <div class="gallery">
+          <div class="tile"><img src="assets/result-1.png" alt="Controlla result 1" onerror="this.style.display='none'"><span>Neutral → Happy</span></div>
+          <div class="tile"><img src="assets/result-2.png" alt="Controlla result 2" onerror="this.style.display='none'"><span>Sadness → Calm</span></div>
+          <div class="tile"><img src="assets/result-3.png" alt="Controlla result 3" onerror="this.style.display='none'"><span>Anger → Neutral</span></div>
+          <div class="tile"><img src="assets/result-4.png" alt="Controlla result 4" onerror="this.style.display='none'"><span>Audio-guided affect</span></div>
+          <div class="tile"><img src="assets/result-5.png" alt="Controlla result 5" onerror="this.style.display='none'"><span>Reference identity</span></div>
+          <div class="tile"><img src="assets/result-6.png" alt="Controlla result 6" onerror="this.style.display='none'"><span>Trajectory smoothness</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Controlla?</h2>
+          <p>Instead of treating control as only inference-time prompting, Controlla frames controllability as structured latent geometry.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="icon">◈</div>
+            <h3>Structured latent control</h3>
+            <p>Models emotion and attribute transitions as graph-consistent trajectories rather than isolated prompt edits.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">◎</div>
+            <h3>Identity preservation</h3>
+            <p>Maintains reference identity while changing affective attributes, reducing drift across generated samples.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">✦</div>
+            <h3>Multimodal conditioning</h3>
+            <p>Supports text, reference image, and affective cues, with space for audio and trajectory-based controls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <div class="container">
+        <div class="dark-block">
+          <div>
+            <h2>AffectHuman-43K benchmark</h2>
+            <p>
+              Controlla is evaluated with an emotion-aligned controlled generation protocol containing images, reference images, text, and audio cues. Add your final public dataset link after release.
+            </p>
+            <a class="btn" href="#" style="margin-top:10px;">Dataset link coming soon</a>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><strong>42K+</strong><span>multimodal samples</span></div>
+            <div class="metric"><strong>8</strong><span>emotion categories</span></div>
+            <div class="metric"><strong>0</strong><span>cross-split identity leakage</span></div>
+            <div class="metric"><strong>4</strong><span>control modalities</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paper">
+      <div class="container">
+        <div class="section-title">
+          <h2>Paper, code, and checkpoints</h2>
+          <p>Add your arXiv, GitHub, Hugging Face dataset, checkpoint, and demo links here when ready.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature"><div class="icon">📄</div><h3>Paper</h3><p>Replace this with your arXiv or PDF link after the public version is ready.</p></div>
+          <div class="feature"><div class="icon">⌘</div><h3>Code</h3><p>Link your implementation repository, demo scripts, and reproducibility instructions.</p></div>
+          <div class="feature"><div class="icon">⚙</div><h3>Checkpoints</h3><p>Link model weights or a hosted inference demo when the checkpoint release is approved.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>FAQ</h2>
+          <p>Simple reviewer-friendly answers for people who visit the project page.</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Is this a live model demo?</summary>
+            <p>Currently this page is structured as a demo-ready interface. You can keep it static for GitHub Pages, or connect the Generate button to a hosted backend later.</p>
+          </details>
+          <details>
+            <summary>Where should checkpoints go?</summary>
+            <p>For public release, checkpoints can be hosted on Hugging Face, a GitHub release, or a backend server. The dropdown in the demo section is already prepared for that.</p>
+          </details>
+          <details>
+            <summary>Can reviewers view this if the dataset is gated?</summary>
+            <p>Yes, the project page can still show the paper summary, qualitative results, and release statement. For anonymous review, avoid exposing private identity details or non-anonymous repository information if your venue requires anonymity.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Controlla Project. Replace this footer with author, lab, and citation details before release.
+    </div>
+  </footer>
+</body>
+</html>
