@@ -826,20 +826,47 @@
       <div class="container">
         <div class="section-title">
           <h2>FAQ</h2>
-          <p>Simple reviewer-friendly answers for people who visit the project page.</p>
         </div>
         <div class="faq">
           <details open>
-            <summary>Is this a live model demo?</summary>
-            <p>Currently this page is structured as a demo-ready interface. You can keep it static for GitHub Pages, or connect the Generate button to a hosted backend later.</p>
+            <summary>What is Controlla?</summary>
+            <p>Controlla is a geometry-aware controllable generation framework for identity-preserving multimodal affective editing.</p>
           </details>
           <details>
-            <summary>Where should checkpoints go?</summary>
-            <p>For public release, checkpoints can be hosted on Hugging Face, a GitHub release, or a backend server. The dropdown in the demo section is already prepared for that.</p>
+            <summary>How is Controlla different from prompt-based editing?</summary>
+            <p>Instead of treating control only as inference-time prompting, Controlla models controllability through structured latent geometry and graph-consistent trajectories.</p>
           </details>
           <details>
-            <summary>Can reviewers view this if the dataset is gated?</summary>
-            <p>Yes, the project page can still show the paper summary, qualitative results, and release statement. For anonymous review, avoid exposing private identity details or non-anonymous repository information if your venue requires anonymity.</p>
+            <summary>Why is geometry needed?</summary>
+            <p>Geometry helps define smoother and more consistent transitions between affective states, reducing abrupt changes, identity drift, and unstable edits.</p>
+          </details>
+          <details>
+            <summary>What inputs does Controlla support?</summary>
+            <p>The framework is designed around text prompts, reference images, emotion labels, and optional multimodal cues such as audio.</p>
+          </details>
+          <details>
+            <summary>Does Controlla preserve identity?</summary>
+            <p>Yes. A central goal is to modify affective attributes while keeping the reference identity stable across generated outputs.</p>
+          </details>
+          <details>
+            <summary>What is AffectHuman-43K?</summary>
+            <p>AffectHuman-43K is an emotion-aligned controlled generation benchmark containing images, reference images, text prompts, and audio cues.</p>
+          </details>
+          <details>
+            <summary>How is identity leakage avoided?</summary>
+            <p>Samples are split by reference-identity groups so the same reference identity does not appear across train, validation, and test splits.</p>
+          </details>
+          <details>
+            <summary>Is this a live demo?</summary>
+            <p>The current page provides a demo-ready interface. Live inference will be connected once checkpoints and backend hosting are available.</p>
+          </details>
+          <details>
+            <summary>Where will code, dataset, and checkpoints be released?</summary>
+            <p>These links will be added after the public release, subject to review, licensing, and responsible release policies.</p>
+          </details>
+          <details>
+            <summary>What are the main limitations?</summary>
+            <p>Main limitations include identity drift under extreme emotion changes, weak control for ambiguous prompts, artifacts in difficult poses, and inconsistent transitions for rare expressions.</p>
           </details>
         </div>
       </div>
