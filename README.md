@@ -1,46 +1,46 @@
-# Controlla Demo 🌈
+# Controlla Demo 🌈✨
 
-A colorful demo page for **Controlla**, a geometry-aware, identity-preserving multimodal controllability framework.
+A lively, animated-style demo page for **Controlla**, a geometry-aware, identity-preserving multimodal controllability framework.
 
-## ✨ What’s included
+## ✨ Animated demo experience
 
-- **Live gallery-style preview** featuring 6 result images
-- **Animated scanline overlay** and hover effects for a streaming feel
-- **Live preview / status HUD** to mimic an active demo dashboard
-- **Input form UI** for prompts, checkpoint selection, and reference/audio slots
-- **Responsive layout** for desktop and mobile browsers
+- **Animated gallery preview** with motion-rich hover effects and streamed frames
+- **Moving scanline overlay** and pulsing live badges for a polished broadcast vibe
+- **Status HUD with rotating timestamps** to make the page feel active and alive
+- **Responsive interactive UI** for desktop and mobile viewers
+- **Smooth transitions and animated text accents** throughout the demo
 
-## 📌 Why this demo
+## 📌 Why this demo feels animated
 
-This project is designed to look like a polished research demo landing page while keeping the HTML/CSS simple and static.
+This project is built to look like an active demo dashboard, not a static brochure.
 It’s ideal for:
 
-- Project websites
-- AI research project pages
-- Static GitHub Pages demos
-- Checkpoint and inference showcase
+- Project websites with a modern motion-driven presentation
+- AI research project pages that want a dynamic preview
+- Static GitHub Pages demos with polished animated styling
+- Checkpoint and inference showcase pages with UX flair
 
 ## 🚀 Demo highlights
 
-- `index.html` contains the full interactive UI and animated gallery visuals.
-- `assets/result-1.png` through `assets/result-6.png` are showcased in the gallery.
-- The demo uses pure CSS animations to create a **live stream streamer vibe**:
+- `index.html` delivers the full animated UI and gallery experience.
+- `assets/result-1.png` through `assets/result-6.png` support the lively preview.
+- The demo uses CSS animation effects for a **streaming, interactive feel**:
   - moving scanline
-  - pulsing live badges
-  - frame / timestamp cycling
+  - live status glow
   - hover zoom + glow
+  - animated indicator motion
 
 ## 🧩 Files
 
-- `index.html` — the demo landing page
+- `index.html` — the animated demo landing page
 - `assets/` — gallery images used in the live preview
-- `README.md` — this project summary
+- `README.md` — this animated project summary
 
 ## 💡 Notes
 
-- This page is **static** and works well on GitHub Pages.
-- Replace placeholder checkpoint, paper, and dataset links when the final project is ready.
-- Use this as a starting point for a live backend or hosted inference demo.
+- The demo is styled to feel animated even in a static HTML/CSS page.
+- Update placeholder checkpoint, paper, and dataset links when final assets are ready.
+- Use this as the foundation for a live backend or hosted inference demo.
 
 ## 🛠️ Next steps
 
@@ -55,4 +55,4 @@ It’s ideal for:
 
 ---
 
-Made for the Controlla project — a colorful demo that feels alive, even when static. 🎥✨
+Made for the Controlla project — a demo that looks animated, bright, and alive. 🎬🔥

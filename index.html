@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Controlla Demo | Geometry-Aware Multimodal Controllability</title>
-  <meta name="description" content="Controlla project demo page for geometry-aware, identity-preserving multimodal controllable generation." />
+
+  <title>Controlla Demo | Graph-Constrained Latent Geometry for Controllable Generation</title>
+
+  <meta name="description" content="Controlla demo page for graph-constrained latent geometry, identity-preserving multimodal generation, and plug-in control over emotion, pose, and lighting." />
+  <meta name="keywords" content="Controlla, controllable generation, latent geometry, graph-constrained optimal transport, emotion control, pose control, lighting control, multimodal generation, identity preservation" />
+
   <style>
     :root {
       --bg: #fbfbfd;
@@ -21,7 +25,9 @@
       --radius: 26px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -33,8 +39,15 @@
         var(--bg);
     }
 
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
 
     header {
       position: sticky;
@@ -94,10 +107,26 @@
       cursor: pointer;
     }
 
-    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .btn.primary { background: var(--dark); color: white; border-color: var(--dark); }
-    .btn.accent { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: 0; }
-    .btn.full { width: 100%; }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn.primary {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+
+    .btn.accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      border: 0;
+    }
+
+    .btn.full {
+      width: 100%;
+    }
 
     .hero {
       padding: 76px 0 42px;
@@ -120,14 +149,14 @@
 
     h1 {
       margin: 20px auto 18px;
-      max-width: 1000px;
-      font-size: clamp(42px, 8vw, 94px);
+      max-width: 1040px;
+      font-size: clamp(42px, 8vw, 92px);
       line-height: .94;
       letter-spacing: -.078em;
     }
 
     .hero p {
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
       color: var(--muted);
       font-size: clamp(17px, 2vw, 22px);
@@ -144,7 +173,7 @@
 
     .demo-shell {
       margin: 38px auto 0;
-      max-width: 1060px;
+      max-width: 1080px;
       background: rgba(255,255,255,.9);
       border: 1px solid var(--line);
       border-radius: 36px;
@@ -163,7 +192,12 @@
       background: rgba(255,255,255,.72);
     }
 
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .tab {
       padding: 10px 14px;
       border-radius: 999px;
@@ -172,7 +206,11 @@
       font-size: 13px;
       font-weight: 850;
     }
-    .tab.active { background: var(--dark); color: white; }
+
+    .tab.active {
+      background: var(--dark);
+      color: white;
+    }
 
     .status {
       display: inline-flex;
@@ -183,7 +221,13 @@
       font-weight: 800;
       white-space: nowrap;
     }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+    }
 
     .demo-grid {
       display: grid;
@@ -191,8 +235,13 @@
       gap: 0;
     }
 
-    .panel { padding: 24px; }
-    .panel.left { border-right: 1px solid var(--line); }
+    .panel {
+      padding: 24px;
+    }
+
+    .panel.left {
+      border-right: 1px solid var(--line);
+    }
 
     label {
       display: block;
@@ -202,7 +251,9 @@
       color: #373741;
     }
 
-    textarea, select, input[type="text"] {
+    textarea,
+    select,
+    input[type="text"] {
       width: 100%;
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -213,8 +264,15 @@
       outline: none;
     }
 
-    textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
-    .field { margin-bottom: 16px; }
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
 
     .upload-row {
       display: grid;
@@ -263,7 +321,7 @@
       min-height: 470px;
       border-radius: 28px;
       background:
-        linear-gradient(to top, rgba(0,0,0,.56), rgba(0,0,0,.08) 56%),
+        linear-gradient(to top, rgba(0,0,0,.58), rgba(0,0,0,.08) 56%),
         linear-gradient(135deg, rgba(113,87,255,.72), rgba(255,123,84,.64)),
         url('assets/demo-output.jpg') center/cover;
       color: white;
@@ -285,7 +343,12 @@
       font-size: 30px;
       letter-spacing: -.05em;
     }
-    .output p { margin: 0; color: rgba(255,255,255,.82); line-height: 1.5; }
+
+    .output p {
+      margin: 0;
+      color: rgba(255,255,255,.84);
+      line-height: 1.5;
+    }
 
     .checkpoint-note {
       margin-top: 14px;
@@ -297,15 +360,29 @@
       line-height: 1.5;
     }
 
-    section { padding: 58px 0; }
-    .section-title { max-width: 800px; margin: 0 auto 32px; text-align: center; }
+    section {
+      padding: 58px 0;
+    }
+
+    .section-title {
+      max-width: 840px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
     .section-title h2 {
       margin: 0 0 14px;
       font-size: clamp(32px, 5vw, 58px);
       line-height: 1;
       letter-spacing: -.06em;
     }
-    .section-title p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.55; }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
 
     .gallery {
       position: relative;
@@ -346,6 +423,72 @@
       background: rgba(255,255,255,.92);
       box-shadow: 0 26px 60px rgba(17,17,26,.12);
       transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(113,87,255,.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255,123,84,.14), transparent 24%);
+      pointer-events: none;
+      opacity: .92;
+      transition: opacity .35s ease;
+      animation: drift 18s linear infinite;
+      z-index: 1;
+    }
+
+    .tile:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 36px 80px rgba(17,17,26,.2);
+    }
+
+    .tile:hover::before {
+      opacity: 1;
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s ease, filter .45s ease;
+    }
+
+    .tile:hover img {
+      transform: scale(1.05);
+      filter: saturate(1.08) contrast(1.05);
+    }
+
+    .tile::after {
+      content: '';
+      position: absolute;
+      left: -120%;
+      top: 0;
+      width: 120%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,.05) 52%, transparent 100%);
+      opacity: .16;
+      pointer-events: none;
+      animation: live-scan 4.2s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .tile span {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      color: white;
+      background: rgba(0,0,0,.42);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      font-weight: 850;
+      z-index: 3;
     }
 
     .gallery-header {
@@ -405,20 +548,16 @@
       overflow: hidden;
     }
 
-    .live-stat::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top left, rgba(113,87,255,.12), transparent 24%);
-      opacity: .24;
-      pointer-events: none;
+    .live-stat.detail {
+      color: #605f6f;
+      font-weight: 700;
     }
 
     .live-stat.counter::after {
-      content: 'Frame 1/6';
+      content: 'Control 1/6';
       position: static;
       opacity: 1;
-      animation: cycle-frames 9s steps(1,end) infinite;
+      animation: cycle-controls 9s steps(1,end) infinite;
     }
 
     .live-stat.time::after {
@@ -426,130 +565,6 @@
       position: static;
       opacity: 1;
       animation: cycle-times 9s steps(1,end) infinite;
-    }
-
-    .live-stat.detail {
-      color: #605f6f;
-      font-weight: 700;
-    }
-
-    .live-stat.counter,
-    .live-stat.time {
-      color: #15151d;
-    }
-
-    @keyframes cycle-frames {
-      0%, 16% { content: 'Frame 1/6'; }
-      17%, 33% { content: 'Frame 2/6'; }
-      34%, 50% { content: 'Frame 3/6'; }
-      51%, 67% { content: 'Frame 4/6'; }
-      68%, 84% { content: 'Frame 5/6'; }
-      85%, 100% { content: 'Frame 6/6'; }
-    }
-
-    @keyframes cycle-times {
-      0%, 16% { content: 'Updated 0.8s ago'; }
-      17%, 33% { content: 'Updated 1.2s ago'; }
-      34%, 50% { content: 'Updated 0.4s ago'; }
-      51%, 67% { content: 'Updated 0.7s ago'; }
-      68%, 84% { content: 'Updated 1.0s ago'; }
-      85%, 100% { content: 'Updated 0.2s ago'; }
-    }
-
-    @keyframes gallery-scan {
-      0% { transform: translateX(-120%); opacity: .08; }
-      45% { opacity: .24; }
-      50% { transform: translateX(8%); opacity: .34; }
-      100% { transform: translateX(120%); opacity: .08; }
-    }
-
-    @keyframes pulse-label {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.02); opacity: .88; }
-    }
-
-    .tile::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top left, rgba(113,87,255,.18), transparent 28%),
-                  radial-gradient(circle at bottom right, rgba(255,123,84,.14), transparent 24%);
-      pointer-events: none;
-      opacity: .92;
-      transition: opacity .35s ease;
-      animation: drift 18s linear infinite;
-    }
-
-    .tile:hover {
-      transform: translateY(-10px) scale(1.02);
-      box-shadow: 0 36px 80px rgba(17,17,26,.2);
-    }
-
-    .tile:hover::before {
-      opacity: 1;
-    }
-
-    .tile img {
-      width: 100%;
-      height: 100%;
-      min-height: 280px;
-      object-fit: cover;
-      display: block;
-      transition: transform .45s ease, filter .45s ease;
-    }
-
-    .tile:hover img {
-      transform: scale(1.05);
-      filter: saturate(1.08) contrast(1.05);
-    }
-
-    .tile::after {
-      content: '';
-      position: absolute;
-      left: -120%;
-      top: 0;
-      width: 120%;
-      height: 100%;
-      background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,.05) 52%, transparent 100%);
-      opacity: .16;
-      pointer-events: none;
-      animation: live-scan 4.2s ease-in-out infinite;
-    }
-
-    .tile:hover::after {
-      opacity: .28;
-    }
-
-    @keyframes drift {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(8px, -6px); }
-    }
-
-    @keyframes live-scan {
-      0% { transform: translateX(-120%); opacity: .06; }
-      45% { opacity: .18; }
-      50% { transform: translateX(8%); opacity: .22; }
-      100% { transform: translateX(120%); opacity: .06; }
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,123,84,0); }
-      50% { transform: scale(1.16); box-shadow: 0 0 22px rgba(255,123,84,.16); }
-    }
-
-    .tile span {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
-      padding: 12px 14px;
-      border-radius: 18px;
-      color: white;
-      background: rgba(0,0,0,.42);
-      backdrop-filter: blur(10px);
-      font-size: 13px;
-      font-weight: 850;
-      z-index: 2;
     }
 
     .feature-grid {
@@ -577,8 +592,55 @@
       font-size: 22px;
     }
 
-    .feature h3 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.04em; }
-    .feature p { margin: 0; color: var(--muted); line-height: 1.58; }
+    .feature h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -.04em;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .control-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .mode-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 14px 38px rgba(17,17,26,.06);
+    }
+
+    .mode-card img {
+      display: block;
+      width: 100%;
+      min-height: 230px;
+      object-fit: cover;
+      background: var(--soft);
+    }
+
+    .mode-card-body {
+      padding: 22px;
+    }
+
+    .mode-card h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -.04em;
+    }
+
+    .mode-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
 
     .dark-block {
       display: grid;
@@ -599,7 +661,11 @@
       letter-spacing: -.065em;
     }
 
-    .dark-block p { color: rgba(255,255,255,.72); line-height: 1.62; font-size: 17px; }
+    .dark-block p {
+      color: rgba(255,255,255,.72);
+      line-height: 1.62;
+      font-size: 17px;
+    }
 
     .metric-grid {
       display: grid;
@@ -614,10 +680,24 @@
       padding: 20px;
     }
 
-    .metric strong { display: block; font-size: 34px; letter-spacing: -.055em; }
-    .metric span { color: rgba(255,255,255,.66); font-size: 13px; }
+    .metric strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -.055em;
+    }
 
-    .faq { max-width: 900px; margin: 0 auto; display: grid; gap: 12px; }
+    .metric span {
+      color: rgba(255,255,255,.66);
+      font-size: 13px;
+    }
+
+    .faq {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
     details {
       background: white;
       border: 1px solid var(--line);
@@ -625,8 +705,18 @@
       padding: 18px 20px;
       box-shadow: 0 10px 26px rgba(17,17,26,.04);
     }
-    summary { cursor: pointer; font-size: 17px; font-weight: 850; }
-    details p { margin-bottom: 0; color: var(--muted); line-height: 1.6; }
+
+    summary {
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 850;
+    }
+
+    details p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
 
     footer {
       padding: 38px 0;
@@ -635,59 +725,151 @@
       text-align: center;
     }
 
+    @keyframes cycle-controls {
+      0%, 16% { content: 'Emotion graph'; }
+      17%, 33% { content: 'Pose graph'; }
+      34%, 50% { content: 'Lighting graph'; }
+      51%, 67% { content: 'Identity factor'; }
+      68%, 84% { content: 'Attribute factor'; }
+      85%, 100% { content: 'Graph traversal'; }
+    }
+
+    @keyframes cycle-times {
+      0%, 16% { content: 'Updated 0.8s ago'; }
+      17%, 33% { content: 'Updated 1.2s ago'; }
+      34%, 50% { content: 'Updated 0.4s ago'; }
+      51%, 67% { content: 'Updated 0.7s ago'; }
+      68%, 84% { content: 'Updated 1.0s ago'; }
+      85%, 100% { content: 'Updated 0.2s ago'; }
+    }
+
+    @keyframes gallery-scan {
+      0% { transform: translateX(-120%); opacity: .08; }
+      45% { opacity: .24; }
+      50% { transform: translateX(8%); opacity: .34; }
+      100% { transform: translateX(120%); opacity: .08; }
+    }
+
+    @keyframes pulse-label {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.02); opacity: .88; }
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(8px, -6px); }
+    }
+
+    @keyframes live-scan {
+      0% { transform: translateX(-120%); opacity: .06; }
+      45% { opacity: .18; }
+      50% { transform: translateX(8%); opacity: .22; }
+      100% { transform: translateX(120%); opacity: .06; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,123,84,0); }
+      50% { transform: scale(1.16); box-shadow: 0 0 22px rgba(255,123,84,.16); }
+    }
+
     @media (max-width: 920px) {
-      .nav-links { display: none; }
-      .demo-grid, .dark-block { grid-template-columns: 1fr; }
-      .panel.left { border-right: 0; border-bottom: 1px solid var(--line); }
-      .gallery { grid-template-columns: repeat(2, 1fr); }
-      .feature-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+      }
+
+      .demo-grid,
+      .dark-block {
+        grid-template-columns: 1fr;
+      }
+
+      .panel.left {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .gallery,
+      .control-modes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 600px) {
-      .upload-row, .control-grid, .metric-grid, .gallery { grid-template-columns: 1fr; }
-      .demo-shell { border-radius: 26px; }
-      .dark-block { padding: 24px; border-radius: 28px; }
-      .output { min-height: 340px; }
+      .upload-row,
+      .control-grid,
+      .metric-grid,
+      .gallery,
+      .control-modes,
+      .gallery-live-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-shell {
+        border-radius: 26px;
+      }
+
+      .dark-block {
+        padding: 24px;
+        border-radius: 28px;
+      }
+
+      .output {
+        min-height: 340px;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="container nav">
       <a class="brand" href="#top"><span class="logo"></span>Controlla</a>
+
       <nav class="nav-links">
         <a href="#demo">Demo</a>
+        <a href="#controls">Controls</a>
         <a href="#gallery">Results</a>
         <a href="#method">Method</a>
         <a href="#benchmark">Benchmark</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn primary" href="https://github.com/JamunaSMurthy/controlla-project-page" target="_blank" rel="noreferrer">GitHub</a>
+
+      <a class="btn primary" href="https://github.com/JamunaSMurthy/Controlla" target="_blank" rel="noreferrer">GitHub</a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="container">
-        <div class="badge">Research demo · checkpoints coming soon</div>
-        <h1>Controlla: identity-preserving multimodal control.</h1>
+        <div class="badge">Research demo · graph-defined controls · checkpoints coming soon</div>
+
+        <h1>Controlla: graph-guided control beyond one attribute.</h1>
+
         <p>
-          A project page and demo interface for Controlla, a geometry-aware controllable generation framework for smooth affective editing, reference-guided identity preservation, and multimodal control.
+          A demo interface for Controlla, a graph-constrained latent-geometry framework for controllable generation.
+          Emotion is the primary multimodal testbed, while pose and lighting illustrate how the same framework can
+          support other graph-defined control factors.
         </p>
+
         <div class="hero-actions">
           <a class="btn accent" href="#demo">Open demo</a>
-          <a class="btn" href="#gallery">View results</a>
-          <a class="btn" href="#paper">Paper / arXiv</a>
+          <a class="btn" href="#controls">View control modes</a>
+          <a class="btn" href="#paper">Paper / links</a>
         </div>
 
         <div class="demo-shell" id="demo">
           <div class="demo-topbar">
             <div class="tabs">
-              <span class="tab active">Text + Reference</span>
-              <span class="tab">Emotion Control</span>
-              <span class="tab">Audio Control</span>
-              <span class="tab">Trajectory</span>
+              <span class="tab active">Emotion Graph</span>
+              <span class="tab">Pose Graph</span>
+              <span class="tab">Lighting Graph</span>
+              <span class="tab">Identity Factor</span>
+              <span class="tab">Graph Traversal</span>
             </div>
+
             <div class="status"><span class="dot"></span>Demo UI ready</div>
           </div>
 
@@ -697,185 +879,364 @@
                 <label for="checkpoint">Checkpoint</label>
                 <select id="checkpoint">
                   <option>Controlla checkpoint v1 — coming soon</option>
-                  <option>Identity-preserving affective control checkpoint</option>
-                  <option>Multimodal emotion trajectory checkpoint</option>
+                  <option>Emotion-control graph checkpoint</option>
+                  <option>Pose-control graph checkpoint</option>
+                  <option>Lighting-control graph checkpoint</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="control-mode">Control mode</label>
+                <select id="control-mode">
+                  <option>Emotion: neutral → joyful</option>
+                  <option>Emotion: sad → calm</option>
+                  <option>Emotion: anger → neutral</option>
+                  <option>Pose: frontal → left-facing</option>
+                  <option>Pose: frontal → right-facing</option>
+                  <option>Lighting: neutral → warm side light</option>
+                  <option>Lighting: neutral → low-key cinematic light</option>
                 </select>
               </div>
 
               <div class="field">
                 <label for="prompt">Prompt</label>
-                <textarea id="prompt">A reference-guided portrait of the same person transitioning from neutral to joyful expression while preserving identity, facial structure, and natural lighting.</textarea>
+                <textarea id="prompt">A reference-guided portrait of the same person. Preserve identity and facial structure while traversing the selected graph-defined control path smoothly.</textarea>
               </div>
 
               <div class="upload-row field">
-                <div class="upload-box">Drop reference image here<br/>or replace with your image path</div>
-                <div class="upload-box">Optional audio / emotion cue<br/>for multimodal control</div>
+                <div class="upload-box">Drop reference image here<br />or replace with your image path</div>
+                <div class="upload-box">Optional text / audio / attribute cue<br />for multimodal control</div>
               </div>
 
               <div class="control-grid field">
-                <div class="mini-card">Emotion target<strong>Joy</strong></div>
+                <div class="mini-card">Graph type<strong>Emotion / Pose / Light</strong></div>
                 <div class="mini-card">Identity strength<strong>0.85</strong></div>
-                <div class="mini-card">Steps<strong>30</strong></div>
+                <div class="mini-card">Traversal<strong>Geodesic</strong></div>
                 <div class="mini-card">Guidance scale<strong>7.5</strong></div>
                 <div class="mini-card">Seed<strong>42</strong></div>
                 <div class="mini-card">Output size<strong>1024 × 1024</strong></div>
               </div>
 
               <button class="btn accent full">Generate with Controlla</button>
+
               <div class="checkpoint-note">
-                Replace this static button with your inference endpoint later, for example a Hugging Face Space, Gradio app, Flask/FastAPI backend, or hosted checkpoint API.
+                This is a static demo-ready interface. Later, connect the button to a Hugging Face Space,
+                Gradio app, FastAPI backend, Flask endpoint, or hosted checkpoint API.
               </div>
             </div>
 
             <div class="panel">
               <div class="output">
-                <div class="output-header"><span class="live-label">Live preview</span></div>
+                <div class="output-header"><span class="live-label">Graph traversal preview</span></div>
                 <h3>Generated output preview</h3>
-                <p>Add your Controlla generations in <strong>assets/demo-output.jpg</strong>, or connect this panel to live checkpoint inference.</p>
+                <p>
+                  Add your preview image as <strong>assets/demo-output.jpg</strong>, or connect this panel to live
+                  inference. The same interface can demonstrate emotion, pose, and lighting control.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <section id="gallery">
-      <div class="container">
-        <div class="section-title">
-          <h2>Qualitative generations</h2>
-          <p>Showcase identity-preserving emotional edits, reference-guided generations, and smooth control trajectories from your Controlla checkpoints.</p>
-          <div class="gallery-header"><span class="live-label">Live sample stream</span></div>
-          <div class="gallery-live-panel">
-            <div class="live-stat counter"></div>
-            <div class="live-stat detail">Resolution 1024×1024</div>
-            <div class="live-stat time"></div>
-          </div>
-        </div>
-        <div class="gallery">
-          <div class="tile"><img src="assets/result-1.png" alt="Controlla result 1" onerror="this.style.display='none'"><span>Neutral → Happy</span></div>
-          <div class="tile"><img src="assets/result-2.png" alt="Controlla result 2" onerror="this.style.display='none'"><span>Sadness → Calm</span></div>
-          <div class="tile"><img src="assets/result-3.png" alt="Controlla result 3" onerror="this.style.display='none'"><span>Anger → Neutral</span></div>
-          <div class="tile"><img src="assets/result-4.png" alt="Controlla result 4" onerror="this.style.display='none'"><span>Audio-guided affect</span></div>
-          <div class="tile"><img src="assets/result-5.png" alt="Controlla result 5" onerror="this.style.display='none'"><span>Reference identity</span></div>
-          <div class="tile"><img src="assets/result-6.png" alt="Controlla result 6" onerror="this.style.display='none'"><span>Trajectory smoothness</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="method">
-      <div class="container">
-        <div class="section-title">
-          <h2>Why Controlla?</h2>
-          <p>Instead of treating control as only inference-time prompting, Controlla frames controllability as structured latent geometry.</p>
-        </div>
-        <div class="feature-grid">
-          <div class="feature">
-            <div class="icon">◈</div>
-            <h3>Structured latent control</h3>
-            <p>Models emotion and attribute transitions as graph-consistent trajectories rather than isolated prompt edits.</p>
-          </div>
-          <div class="feature">
-            <div class="icon">◎</div>
-            <h3>Identity preservation</h3>
-            <p>Maintains reference identity while changing affective attributes, reducing drift across generated samples.</p>
-          </div>
-          <div class="feature">
-            <div class="icon">✦</div>
-            <h3>Multimodal conditioning</h3>
-            <p>Supports text, reference image, and affective cues, with space for audio and trajectory-based controls.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="benchmark">
-      <div class="container">
-        <div class="dark-block">
-          <div>
-            <h2>AffectHuman-43K benchmark</h2>
-            <p>
-              Controlla is evaluated with an emotion-aligned controlled generation protocol containing images, reference images, text, and audio cues. Add your final public dataset link after release.
-            </p>
-            <a class="btn" href="#" style="margin-top:10px;">Dataset link coming soon</a>
-          </div>
-          <div class="metric-grid">
-            <div class="metric"><strong>42K+</strong><span>multimodal samples</span></div>
-            <div class="metric"><strong>8</strong><span>emotion categories</span></div>
-            <div class="metric"><strong>0</strong><span>cross-split identity leakage</span></div>
-            <div class="metric"><strong>4</strong><span>control modalities</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="paper">
-      <div class="container">
-        <div class="section-title">
-          <h2>Paper, code, and checkpoints</h2>
-          <p>Add your arXiv, GitHub, Hugging Face dataset, checkpoint, and demo links here when ready.</p>
-        </div>
-        <div class="feature-grid">
-          <div class="feature"><div class="icon">📄</div><h3>Paper</h3><p>Replace this with your arXiv or PDF link after the public version is ready.</p></div>
-          <div class="feature"><div class="icon">⌘</div><h3>Code</h3><p>Link your implementation repository, demo scripts, and reproducibility instructions.</p></div>
-          <div class="feature"><div class="icon">⚙</div><h3>Checkpoints</h3><p>Link model weights or a hosted inference demo when the checkpoint release is approved.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="container">
-        <div class="section-title">
-          <h2>FAQ</h2>
-        </div>
-        <div class="faq">
-          <details open>
-            <summary>What is Controlla?</summary>
-            <p>Controlla is a geometry-aware controllable generation framework for identity-preserving multimodal affective editing.</p>
-          </details>
-          <details>
-            <summary>How is Controlla different from prompt-based editing?</summary>
-            <p>Instead of treating control only as inference-time prompting, Controlla models controllability through structured latent geometry and graph-consistent trajectories.</p>
-          </details>
-          <details>
-            <summary>Why is geometry needed?</summary>
-            <p>Geometry helps define smoother and more consistent transitions between affective states, reducing abrupt changes, identity drift, and unstable edits.</p>
-          </details>
-          <details>
-            <summary>What inputs does Controlla support?</summary>
-            <p>The framework is designed around text prompts, reference images, emotion labels, and optional multimodal cues such as audio.</p>
-          </details>
-          <details>
-            <summary>Does Controlla preserve identity?</summary>
-            <p>Yes. A central goal is to modify affective attributes while keeping the reference identity stable across generated outputs.</p>
-          </details>
-          <details>
-            <summary>What is AffectHuman-43K?</summary>
-            <p>AffectHuman-43K is an emotion-aligned controlled generation benchmark containing images, reference images, text prompts, and audio cues.</p>
-          </details>
-          <details>
-            <summary>How is identity leakage avoided?</summary>
-            <p>Samples are split by reference-identity groups so the same reference identity does not appear across train, validation, and test splits.</p>
-          </details>
-          <details>
-            <summary>Is this a live demo?</summary>
-            <p>The current page provides a demo-ready interface. Live inference will be connected once checkpoints and backend hosting are available.</p>
-          </details>
-          <details>
-            <summary>Where will code, dataset, and checkpoints be released?</summary>
-            <p>These links will be added after the public release, subject to review, licensing, and responsible release policies.</p>
-          </details>
-          <details>
-            <summary>What are the main limitations?</summary>
-            <p>Main limitations include identity drift under extreme emotion changes, weak control for ambiguous prompts, artifacts in difficult poses, and inconsistent transitions for rare expressions.</p>
-          </details>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <section id="controls">
+    <div class="container">
+      <div class="section-title">
+        <h2>Plug-in graph controls</h2>
+        <p>
+          Controlla is not tied to one attribute type. A control factor becomes compatible when its semantic states
+          can be represented as a graph and aligned with the learned attribute factor.
+        </p>
+      </div>
+
+      <div class="control-modes">
+        <div class="mode-card">
+          <img src="assets/control-emotion.jpg" alt="Emotion control example" onerror="this.style.display='none'">
+          <div class="mode-card-body">
+            <h3>Emotion control</h3>
+            <p>
+              Traverse affective states such as neutral, happy, sad, angry, fearful, surprised, disgusted, or contemptuous
+              while preserving reference identity and multimodal consistency.
+            </p>
+          </div>
+        </div>
+
+        <div class="mode-card">
+          <img src="assets/control-pose.jpg" alt="Pose control example" onerror="this.style.display='none'">
+          <div class="mode-card-body">
+            <h3>Pose control</h3>
+            <p>
+              Replace the affect graph with a pose graph to support ordered pose traversal, such as frontal to left-facing
+              or frontal to right-facing changes, while keeping identity stable.
+            </p>
+          </div>
+        </div>
+
+        <div class="mode-card">
+          <img src="assets/control-lighting.jpg" alt="Lighting control example" onerror="this.style.display='none'">
+          <div class="mode-card-body">
+            <h3>Lighting control</h3>
+            <p>
+              Use a lighting graph to guide structured illumination changes, such as neutral, warm, side-lit, low-key,
+              or cinematic lighting, while preserving content and identity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>Qualitative generations</h2>
+        <p>
+          Showcase identity-preserving edits, graph-consistent trajectories, and plug-in controls across emotion,
+          pose, and lighting. Replace the placeholder file paths with your generated examples.
+        </p>
+
+        <div class="gallery-header"><span class="live-label">Live sample stream</span></div>
+
+        <div class="gallery-live-panel">
+          <div class="live-stat counter"></div>
+          <div class="live-stat detail">Resolution 1024×1024</div>
+          <div class="live-stat time"></div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="tile">
+          <img src="assets/result-emotion-1.png" alt="Controlla emotion result 1" onerror="this.style.display='none'">
+          <span>Emotion: Neutral → Happy</span>
+        </div>
+
+        <div class="tile">
+          <img src="assets/result-emotion-2.png" alt="Controlla emotion result 2" onerror="this.style.display='none'">
+          <span>Emotion: Sad → Calm</span>
+        </div>
+
+        <div class="tile">
+          <img src="assets/result-audio.png" alt="Controlla audio-guided affect result" onerror="this.style.display='none'">
+          <span>Audio-guided affect</span>
+        </div>
+
+        <div class="tile">
+          <img src="assets/result-pose-1.png" alt="Controlla pose control result" onerror="this.style.display='none'">
+          <span>Pose: Frontal → Left-facing</span>
+        </div>
+
+        <div class="tile">
+          <img src="assets/result-light-1.png" alt="Controlla lighting control result" onerror="this.style.display='none'">
+          <span>Lighting: Neutral → Warm side light</span>
+        </div>
+
+        <div class="tile">
+          <img src="assets/result-trajectory.png" alt="Controlla trajectory smoothness result" onerror="this.style.display='none'">
+          <span>Graph-consistent trajectory</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Controlla?</h2>
+        <p>
+          Instead of treating control only as inference-time prompting, Controlla frames controllability as a property
+          of structured latent geometry.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="icon">◈</div>
+          <h3>Graph-defined control</h3>
+          <p>
+            Semantic attributes are organized using graph priors, allowing emotion, pose, lighting, or other control
+            spaces to be represented as structured traversal problems.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">◎</div>
+          <h3>Identity preservation</h3>
+          <p>
+            The identity factor is held stable while the attribute factor moves along a graph-consistent path, reducing
+            identity drift during semantic transformation.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">✦</div>
+          <h3>Multimodal conditioning</h3>
+          <p>
+            The framework supports reference images, text prompts, emotion labels, and optional audio cues, with
+            extensibility to other control signals.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmark">
+    <div class="container">
+      <div class="dark-block">
+        <div>
+          <h2>AffectHuman-43K benchmark</h2>
+          <p>
+            Controlla is evaluated primarily on AffectHuman-43K, an emotion-aligned controlled generation benchmark.
+            Affect is used as a demanding testbed because it requires identity preservation, semantic accuracy,
+            smooth traversal, and multimodal consistency.
+          </p>
+          <a class="btn" href="https://huggingface.co/datasets/iamjamuna/AffectHuman-43K" target="_blank" rel="noreferrer" style="margin-top:10px;">View dataset</a>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric"><strong>42K+</strong><span>multimodal samples</span></div>
+          <div class="metric"><strong>8</strong><span>emotion categories</span></div>
+          <div class="metric"><strong>0%</strong><span>cross-split identity leakage</span></div>
+          <div class="metric"><strong>4</strong><span>input fields: image, reference, text, audio</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paper">
+    <div class="container">
+      <div class="section-title">
+        <h2>Paper, code, dataset, and checkpoints</h2>
+        <p>
+          Add or update public links as the release becomes ready. This section is designed to support a paper PDF,
+          GitHub repository, dataset page, checkpoint release, and hosted inference demo.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="icon">📄</div>
+          <h3>Paper</h3>
+          <p>
+            Link the public PDF or arXiv version here when it is ready for release.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">⌘</div>
+          <h3>Code</h3>
+          <p>
+            Link implementation code, graph construction scripts, evaluation scripts, and reproducibility instructions.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">⚙</div>
+          <h3>Checkpoints</h3>
+          <p>
+            Link model weights or a hosted inference demo after checkpoint release is approved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>FAQ</h2>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>What is Controlla?</summary>
+          <p>
+            Controlla is a graph-constrained latent-geometry framework for controllable generation. It learns identity
+            and attribute factors, then guides semantic change through graph-consistent latent traversal.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is Controlla only for emotion editing?</summary>
+          <p>
+            No. Emotion is the primary multimodal evaluation testbed. The same framework can support other control
+            factors, such as pose or lighting, when those factors can be represented through a graph.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why include pose and lighting?</summary>
+          <p>
+            Pose and lighting show that the method is not restricted to affective labels. They illustrate the plug-in
+            nature of the graph prior: replace the affect graph with a task-specific graph and preserve identity while
+            traversing the new attribute space.
+          </p>
+        </details>
+
+        <details>
+          <summary>How is Controlla different from prompt-based editing?</summary>
+          <p>
+            Prompt-based editing usually imposes control externally at inference time. Controlla instead tries to shape
+            the latent representation itself so that semantic changes follow structured, graph-consistent trajectories.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why is graph geometry useful?</summary>
+          <p>
+            Graph geometry defines how semantic states are related. This helps the model avoid arbitrary interpolation,
+            abrupt transitions, identity drift, and inconsistent intermediate edits.
+          </p>
+        </details>
+
+        <details>
+          <summary>What inputs does the demo support?</summary>
+          <p>
+            The demo is designed around reference images, text prompts, emotion labels, optional audio cues, and
+            graph-defined attribute controls such as emotion, pose, and lighting.
+          </p>
+        </details>
+
+        <details>
+          <summary>What is AffectHuman-43K?</summary>
+          <p>
+            AffectHuman-43K is a leakage-aware multimodal benchmark for reference-grounded affective control. It
+            contains image, reference-image, text, and audio fields and uses identity-disjoint splits.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is this a live demo?</summary>
+          <p>
+            The current page is a demo-ready static interface. Live inference can be connected later through a Hugging
+            Face Space, Gradio app, FastAPI backend, Flask app, or hosted checkpoint API.
+          </p>
+        </details>
+
+        <details>
+          <summary>Where will code, dataset, and checkpoints be released?</summary>
+          <p>
+            Links can be added to the paper, GitHub repository, Hugging Face dataset, and checkpoint release once the
+            public release is approved.
+          </p>
+        </details>
+
+        <details>
+          <summary>What are the current limitations?</summary>
+          <p>
+            The main limitations include identity drift under extreme attribute changes, ambiguity in conflicting
+            multimodal cues, artifacts under difficult poses or lighting, and the need for stronger live inference
+            deployment before public interactive use.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <div class="container">
-     © 2026 Controlla Project. Jamuna S. Murthy, Amin Karimi Monsefi, and Rajiv Ramnath. All rights reserved.
+      © 2026 Controlla Project. Jamuna S. Murthy, Amin Karimi Monsefi, and Rajiv Ramnath. All rights reserved.
     </div>
   </footer>
 </body>
